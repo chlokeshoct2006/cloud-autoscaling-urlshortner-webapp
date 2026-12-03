@@ -13,6 +13,19 @@ This guide explains how to monitor the **Cloud URL Shortener** application in Ku
 
 ---
 
+## 🐳 Setting Up Monitoring Locally with Docker Compose
+
+Grafana and Prometheus are pre-configured in `docker-compose.yaml` with auto-provisioned datasource and dashboard files under `monitoring/grafana/`:
+
+```bash
+docker-compose up --build
+```
+- **Grafana**: `http://localhost:3001` (default credentials: `admin` / `admin`; dashboard **Cloud URL Shortener - Live Metrics** loads automatically)
+- **Prometheus**: `http://localhost:9090`
+- **App Metrics**: `http://localhost:3000/metrics`
+
+---
+
 ## 🚀 Setting Up Monitoring in Kubernetes
 
 ### Option A: Using Helm (kube-prometheus-stack) - Recommended for Production / EKS

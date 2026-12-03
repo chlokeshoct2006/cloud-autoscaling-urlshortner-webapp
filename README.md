@@ -84,24 +84,29 @@ npm start
 ```
 *App will start on `http://localhost:3000` (defaults to memory store if Redis is absent).*
 
-### 2. Full Local Stack with Docker Compose (App + Redis + Prometheus)
+### 2. Full Local Stack with Docker Compose (App + Redis + Prometheus + Grafana)
 ```bash
 docker-compose up --build
 ```
 - App UI: `http://localhost:3000`
+- Grafana Dashboard (auto-provisioned): `http://localhost:3001` (login `admin` / `admin`, or view directly)
 - Prometheus: `http://localhost:9090`
 - Redis: `localhost:6379`
 
 ### 3. Deploying to Kubernetes (Minikube / EKS)
 ```bash
-# 1. Deploy Redis service
+# 1. Build local image and load into Minikube (skip if using a published GHCR image)
+docker build -t autoscale-app -f docker/Dockerfile .
+minikube image load autoscale-app
+
+# 2. Deploy Redis service
 kubectl apply -f k8s/redis.yaml
 
-# 2. Deploy URL shortener app & NodePort service
+# 3. Deploy URL shortener app & NodePort service
 kubectl apply -f k8s/deployment.yaml
 kubectl apply -f k8s/service.yaml
 
-# 3. Enable Horizontal Pod Autoscaler
+# 4. Enable Horizontal Pod Autoscaler
 kubectl apply -f k8s/hpa.yaml
 ```
 

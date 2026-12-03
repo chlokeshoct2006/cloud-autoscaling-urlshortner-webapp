@@ -16,7 +16,8 @@ async function shorten() {
     });
 
     if (!res.ok) {
-      throw new Error("Failed to shorten URL");
+      const errBody = await res.json().catch(() => ({}));
+      throw new Error(errBody.error || "Failed to shorten URL");
     }
 
     const data = await res.json();
